@@ -1,0 +1,27 @@
+name: Update PilotCut
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: update-pilotcut
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/update_pilotcut.py
+      - name: Commit the new version
+        run: |
+          git diff --quiet && exit 0
+          version="$(sed -n 's/^  version "\([^,]*\),.*/\1/p' Casks/pilotcut.rb)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "pilotcut $version"
+          git push
