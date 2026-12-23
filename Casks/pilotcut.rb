@@ -1,6 +1,6 @@
 cask "pilotcut" do
-  version "0.10.31,211"
-  sha256 "52ea43aac38a895815504ae9c7d5fb3ef44666458d94496296fdd20c8036d50c"
+  version "0.10.32,212"
+  sha256 "71625d9cf64c13369f7868771bbb41bafb0075d25d97eba8c21e6e0fb14f2d4c"
 
   url "https://downloads.pilotcut.com/mac-releases/PilotCut-#{version.csv.second}.zip"
   name "PilotCut"
